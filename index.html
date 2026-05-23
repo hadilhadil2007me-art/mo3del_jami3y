@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاسبة المعدل الجامعي الجزائري</title>
+  <meta name="description" content="احسب معدلك الجامعي بسهولة وفق النظام الجزائري LMD مع تفصيل نقاط الاختبار، TD وTP لكل مادة." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Orbs -->
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-icon">🎓</div>
+      <h1>حاسبة المعدل الجامعي</h1>
+      <p class="subtitle">النظام الجزائري LMD — على أساس <strong>20 نقطة</strong></p>
+      <p class="subtitle-sub">يدعم تفصيل: <span class="badge-tag">🎓 Examen</span> <span class="badge-tag">📖 TD</span> <span class="badge-tag">🔬 TP</span></p>
+    </header>
+
+    <!-- Semester Tabs -->
+    <div class="tabs-wrapper">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-sem="1" onclick="switchSemester(1)">الفصل الأول</button>
+        <button class="tab" data-sem="2" onclick="switchSemester(2)">الفصل الثاني</button>
+        <button class="tab" data-sem="annual" onclick="switchSemester('annual')">المعدل السنوي</button>
+      </div>
+    </div>
+
+    <!-- Semester 1 -->
+    <section class="semester-panel active" id="panel-1">
+      <div class="panel-header">
+        <h2>مواد الفصل الأول</h2>
+        <button class="btn-add" onclick="addRow('table-1')">+ إضافة مادة</button>
+      </div>
+      <div class="table-wrapper">
+        <table id="table-1">
+          <thead>
+            <tr>
+              <th>اسم المادة</th>
+              <th>النقطة (/ 20)</th>
+              <th>المعامل</th>
+              <th>الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button class="btn-calc" onclick="calculate('1')">احسب المعدل</button>
+      </div>
+      <div class="result-card" id="result-1" style="display:none;">
+        <div class="result-label">معدل الفصل الأول</div>
+        <div class="result-value" id="avg-1">—</div>
+        <div class="result-mention" id="mention-1"></div>
+        <div class="result-credits" id="credits-1"></div>
+        <div class="result-fail" id="fail-count-1" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- Semester 2 -->
+    <section class="semester-panel" id="panel-2">
+      <div class="panel-header">
+        <h2>مواد الفصل الثاني</h2>
+        <button class="btn-add" onclick="addRow('table-2')">+ إضافة مادة</button>
+      </div>
+      <div class="table-wrapper">
+        <table id="table-2">
+          <thead>
+            <tr>
+              <th>اسم المادة</th>
+              <th>النقطة (/ 20)</th>
+              <th>المعامل</th>
+              <th>الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button class="btn-calc" onclick="calculate('2')">احسب المعدل</button>
+      </div>
+      <div class="result-card" id="result-2" style="display:none;">
+        <div class="result-label">معدل الفصل الثاني</div>
+        <div class="result-value" id="avg-2">—</div>
+        <div class="result-mention" id="mention-2"></div>
+        <div class="result-credits" id="credits-2"></div>
+        <div class="result-fail" id="fail-count-2" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- Annual Panel -->
+    <section class="semester-panel" id="panel-annual">
+      <div class="annual-inputs">
+        <div class="annual-field">
+          <label>معدل الفصل الأول</label>
+          <input type="number" id="sem1-manual" min="0" max="20" step="0.01" placeholder="0.00" />
+        </div>
+        <div class="annual-field">
+          <label>معدل الفصل الثاني</label>
+          <input type="number" id="sem2-manual" min="0" max="20" step="0.01" placeholder="0.00" />
+        </div>
+      </div>
+      <p class="annual-hint">💡 أو احسب من الفصلين أولاً وسيتم ملء الحقول تلقائياً.</p>
+      <div class="actions">
+        <button class="btn-calc" onclick="calculateAnnual()">احسب المعدل السنوي</button>
+      </div>
+      <div class="result-card annual-result" id="result-annual" style="display:none;">
+        <div class="result-label">المعدل السنوي</div>
+        <div class="result-value" id="avg-annual">—</div>
+        <div class="result-mention" id="mention-annual"></div>
+        <div class="success-badge" id="pass-badge"></div>
+      </div>
+    </section>
+
+    <!-- Scale Reference -->
+    <div class="scale-card">
+      <h3>📊 جدول التقديرات</h3>
+      <div class="scale-grid">
+        <div class="scale-item excellent"><span class="scale-range">18 – 20</span><span class="scale-name">ممتاز</span></div>
+        <div class="scale-item very-good"><span class="scale-range">16 – 17.99</span><span class="scale-name">جيد جداً</span></div>
+        <div class="scale-item good"><span class="scale-range">14 – 15.99</span><span class="scale-name">جيد</span></div>
+        <div class="scale-item pass"><span class="scale-range">10 – 13.99</span><span class="scale-name">مقبول</span></div>
+        <div class="scale-item fail"><span class="scale-range">0 – 9.99</span><span class="scale-name">راسب</span></div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>صُنع بـ ❤️ للطالب الجزائري · النظام LMD</p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
